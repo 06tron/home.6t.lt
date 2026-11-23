@@ -66,7 +66,7 @@ width=40></a><a
 href=./mf2.html>[blog]</a><a
 href=",
 ($path | [split("/")[1:][] | @uri] | [
-"https://tangled.org/mrichardson.tngl.sh/",
+"https://tangled.org/6t.lt/",
 .[0],
 "/tree/homepage/",
 (.[1:] | join("/"))
