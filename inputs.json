@@ -1,0 +1,20 @@
+{
+	"source_repos": [
+		"home.6t.lt",
+		"main",
+		"textbook-exercises"
+	],
+	"jq_html_paths": [
+		"692/dark-mode-highlighter",
+		"698/display-atom",
+		"6a7/aside-notes",
+		"6a7/nowrap-text",
+		"data:text/plain;charset=utf-8,/ \\",
+		"data:text/plain;charset=utf-8,/#7f7f7f14",
+		"data:text/plain;charset=utf-8,/''\"?",
+		"shortcuts/about",
+		"shortcuts/granjon-boxes",
+		"shortcuts/note",
+		"texHTML/exercises"
+	]
+}
