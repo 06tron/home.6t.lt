@@ -33,7 +33,9 @@ if snakemake.rule == "sitemap_html5":
 		"-I",
 		"*.xht",
 		"-I",
-		"*.utf-16.xhtml"
+		"*.utf-16.xhtml",
+		"-I",
+		"extra-*"
 	]
 else:
 	base = "<base\nhref="
