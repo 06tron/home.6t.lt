@@ -45,7 +45,7 @@ class='dt-updated'>YYYY-MM-DD</time></a>
 4. json-feed-to-mf2.jq
 
 <a
-href=https://tangled.org/mrichardson.tngl.sh/06tron/tree/homepage/articles>updated <time
+href=https://tangled.org/6t.lt/main/tree/homepage/articles>updated <time
 datetime=YYYY-MM-DDTHH:MM:SS-HH:MM
 class=dt-updated>YYYY-MM-DD</time></a>
 

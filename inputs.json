@@ -5,6 +5,7 @@
 		"textbook-exercises"
 	],
 	"jq_html_paths": [
+		"5da/pairing-functions",
 		"692/dark-mode-highlighter",
 		"698/display-atom",
 		"6a7/aside-notes",

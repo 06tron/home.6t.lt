@@ -20,7 +20,7 @@ update_time = subprocess.run(
 	],
 	capture_output = True,
 	check = True,
-	cwd = "../06tron",
+	cwd = "../main",
 	text = True
 ).stdout
 

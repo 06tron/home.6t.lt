@@ -75,7 +75,7 @@ if (articleId > 0 && articleId <= jsonFeed.items.length) {
  * @returns An object containing properties to be added to a <time> element. The property values include a hexadecimal representation of the current mebisecond truncated to one radix place.
  */
 function timeDate(date) {
-	const now = new Date(date);
+	const now = date === undefined ? new Date() : new Date(date);
 	const ms = now.valueOf();
 	const hex = Math.floor(ms / 65536e3).toString(16);
 	const unit = 1048576e3;

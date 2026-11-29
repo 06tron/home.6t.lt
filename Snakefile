@@ -5,19 +5,15 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+configfile: "inputs.json"
+
 import os
 
 ALL_DIRECTORIES = [dirpath for dirpath, dirnames, filenames in os.walk("homepage")]
 
-REPOS = [
-	"06tron",
-	"home.6t.lt",
-	"textbook-exercises"
-]
-
 def jq_html_source(wildcards):
 	input = {}
-	for repo in REPOS:
+	for repo in config["source_repos"]:
 		source_dir = f"../{repo}/jq-html-home/{wildcards.path}"
 		source_xml = source_dir + "/_.jq.xml"
 		if exists(source_xml):
@@ -33,29 +29,15 @@ def jq_html_source(wildcards):
 		return input
 	raise ValueError("Source not found in a jq-html-home directory")
 
-JQ_HTML_PATHS = [
-	"692/dark-mode-highlighter",
-	"698/display-atom",
-	"6a7/aside-notes",
-	"6a7/nowrap-text",
-	"data:text/plain;charset=utf-8,/ \\",
-	"data:text/plain;charset=utf-8,/#7f7f7f14",
-	"data:text/plain;charset=utf-8,/''\"?",
-	"shortcuts/about",
-	"shortcuts/granjon-boxes",
-	"shortcuts/note",
-	"texHTML/exercises"
-]
-
 def static_source(wildcards):
-	for repo in REPOS:
+	for repo in config["source_repos"]:
 		source_file = f"../{repo}/static-home/{wildcards.path}"
 		if exists(source_file):
 			return source_file
 	raise ValueError("Source not found in a static-home directory")
 
 STATIC_PATHS = [ path
-for pattern in expand(r"../{repo}/static-home/{{path,[^\.]*[^\./]+\.[^/]+}}", repo = REPOS)
+for pattern in expand(r"../{repo}/static-home/{{path,[^\.]*[^\./]+\.[^/]+}}", repo = config["source_repos"])
 for path in glob_wildcards(pattern)[0] ]
 # Paths to new files within static-home directories will be found
 # automatically, but they should not be hidden files beginning with a
@@ -64,7 +46,7 @@ for path in glob_wildcards(pattern)[0] ]
 
 STATIC_PATHS.extend(("_headers", ".assetsignore"));
 
-ARTICLE_NUMBERS = glob_wildcards("../06tron/articles/{hex}.xml")[0]
+ARTICLE_NUMBERS = glob_wildcards("../main/articles/{hex}.xml")[0]
 
 rule homepage_html5:
 	input:
@@ -112,7 +94,7 @@ rule blog_json:
 
 rule article_json:
 	input:
-		"../06tron/articles/{hex}.xml",
+		"../main/articles/{hex}.xml",
 		outline = "script-sources/outline.json"
 	output:
 		"blog-json/{hex}.json"
@@ -155,8 +137,8 @@ rule tree_index_html5:
 
 rule q_encode_xml11_html:
 	input:
-		xml = "../06tron/jq-html-home/698/query-encoding/_.jq.xml",
-		css = "../06tron/jq-html-home/698/query-encoding/_.css",
+		xml = "../main/jq-html-home/698/query-encoding/_.jq.xml",
+		css = "../main/jq-html-home/698/query-encoding/_.css",
 		prefix = "static-sources/head-xml11-htm.txt",
 		template = "script-sources/tail-xhtml.jq"
 	output:
@@ -215,9 +197,9 @@ rule all:
 		rules.mirror_html5.output,
 		rules.not_found_html5.output,
 		rules.q_encode_xml11_html.output,
-		expand("homepage/{path}.html", path = JQ_HTML_PATHS),
-		expand("homepage/{path}.xht", path = JQ_HTML_PATHS),
-		expand("homepage/{path}.utf-16.xhtml", path = JQ_HTML_PATHS)
+		expand("homepage/{path}.html", path = config["jq_html_paths"]),
+		expand("homepage/{path}.xht", path = config["jq_html_paths"]),
+		expand("homepage/{path}.utf-16.xhtml", path = config["jq_html_paths"])
 	default_target: True
 
 rule static_files:
